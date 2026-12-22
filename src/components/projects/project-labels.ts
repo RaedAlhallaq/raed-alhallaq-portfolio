@@ -11,6 +11,7 @@ export const CATEGORY_LABELS: Record<ProjectCategory, LocalizedString> = {
 export const LINK_TYPE_LABELS: Record<ProjectLinkType, LocalizedString> = {
   'live-demo': { en: 'Live demo', ar: 'عرض مباشر' },
   repository: { en: 'Source', ar: 'الكود المصدري' },
+  article: { en: 'Project update', ar: 'منشور المشروع' },
 }
 
 export const ALL_CATEGORIES_LABEL: LocalizedString = { en: 'All', ar: 'الكل' }
