@@ -8,7 +8,10 @@ function useHashScroll() {
   const { hash, pathname } = useLocation()
 
   useEffect(() => {
-    if (!hash) return
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      return
+    }
     const target = document.getElementById(hash.slice(1))
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (target) {
