@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Raed Alhallaq" />
     <meta name="robots" content="index, follow" />
-    <meta name="description" content="Raed Alhallaq — Co-Founder at Khibra Center for Training & Development and Hireland, Front-End Developer (React & TypeScript). Building clean, responsive interfaces in Gaza, Palestine." />
-    <meta name="theme-color" content="#f2efe9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#09090a" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Raed Alhallaq — Front-end developer in Gaza building React and TypeScript interfaces. Explore Raed Alhallaq’s projects, experience, and training." />
+    <meta name="theme-color" content="#f7f7f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151c18" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://raed-alhallaq-portfolio.vercel.app/" />
     <link rel="preload" as="image" href="/avatar.png" />
     <meta property="og:type" content="website" />
@@ -17,10 +17,10 @@
     <meta property="og:locale:alternate" content="ar_AR" />
     <meta property="og:url" content="https://raed-alhallaq-portfolio.vercel.app/" />
     <meta property="og:title" content="Raed Alhallaq — Front-End Developer (React & TypeScript)" />
-    <meta property="og:description" content="Co-Founder at Khibra Center for Training & Development and Hireland, Front-End Developer (React & TypeScript), building clean, responsive interfaces." />
+    <meta property="og:description" content="Front-end developer in Gaza building React and TypeScript interfaces." />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Raed Alhallaq — Front-End Developer (React & TypeScript)" />
-    <meta name="twitter:description" content="Co-Founder at Khibra Center for Training & Development and Hireland, Front-End Developer (React & TypeScript), building clean, responsive interfaces." />
+    <meta name="twitter:description" content="Front-end developer in Gaza building React and TypeScript interfaces." />
     <title>Raed Alhallaq — Front-End Developer (React & TypeScript)</title>
     <script>
       ;(function () {
@@ -33,11 +33,7 @@
           theme = null
           lang = null
         }
-        if (theme === 'light') {
-          document.documentElement.classList.remove('dark')
-        } else {
-          document.documentElement.classList.add('dark')
-        }
+        document.documentElement.classList.toggle('dark', theme === 'dark')
         if (lang === 'ar') {
           document.documentElement.lang = 'ar'
           document.documentElement.dir = 'rtl'
