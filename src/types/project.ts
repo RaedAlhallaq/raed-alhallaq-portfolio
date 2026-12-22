@@ -2,7 +2,7 @@ import type { LocalizedString } from './localized'
 
 export type ProjectCategory = 'full-stack' | 'frontend' | 'backend'
 
-export type ProjectLinkType = 'live-demo' | 'repository'
+export type ProjectLinkType = 'live-demo' | 'repository' | 'article'
 
 export interface ProjectLink {
   type: ProjectLinkType
