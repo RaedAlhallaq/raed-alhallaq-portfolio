@@ -5,7 +5,7 @@ export type ThemeMode = 'dark' | 'light'
 
 export const THEME_STORAGE_KEY = 'raed_portfolio_theme'
 
-const DEFAULT_THEME: ThemeMode = 'dark'
+const DEFAULT_THEME: ThemeMode = 'light'
 
 interface ThemeContextValue {
   theme: ThemeMode

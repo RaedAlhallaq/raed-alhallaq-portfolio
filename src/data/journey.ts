@@ -16,8 +16,8 @@ export const education: Education = {
   },
   status: 'student',
   period: {
-    en: 'Oct 2023 — Present',
-    ar: 'أكتوبر 2023 — حتى الآن',
+    en: '2022–2027 · Expected graduation',
+    ar: '2022–2027 · التخرج المتوقع',
   },
   note: {
     en: 'In progress',
@@ -105,8 +105,8 @@ export const experience: ExperienceEntry[] = [
       ar: 'مشروع',
     },
     summary: {
-      en: 'Led a team of four front-end engineers building the university volunteering platform.',
-      ar: 'قدت فريقاً من أربعة مهندسي واجهات أمامية لبناء منصة التطوع الجامعية.',
+      en: 'Shared technical leadership for the first release of the university volunteering platform, and contributed directly to its front end.',
+      ar: 'شاركت في القيادة التقنية للمرحلة الأولى من منصة التطوّع الجامعي، وساهمت في تطوير واجهاتها.',
     },
   },
 ]
@@ -114,79 +114,72 @@ export const experience: ExperienceEntry[] = [
 export const trainings: TrainingEntry[] = [
   {
     id: 'mrdt',
-    name: {
-      en: 'Market Ready Developer Training (MRDT)',
-      ar: 'تدريب السوق الجاهز للمطورين (MRDT)',
+    name: { en: 'Market Ready Developer Training', ar: 'برنامج Market Ready Developer' },
+    provider: { en: 'Gaza Sky Geeks', ar: 'Gaza Sky Geeks' },
+    status: 'completed',
+    period: { en: '4 months, 2026', ar: '4 أشهر، 2026' },
+    note: {
+      en: 'Software design, testing, Docker, and team workflows. EchoGrow was the final team project.',
+      ar: 'تصميم البرمجيات، والاختبارات، وDocker، والعمل ضمن فريق. كان EchoGrow مشروعنا الختامي.',
     },
-    provider: {
-      en: 'Gaza Sky Geeks',
-      ar: 'Gaza Sky Geeks',
+    topics: [],
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7530616584059654144/',
+  },
+  {
+    id: 'codemap',
+    name: { en: 'CodeMap 2026', ar: 'CodeMap 2026' },
+    provider: { en: 'TAQAT Academy', ar: 'أكاديمية طاقات' },
+    status: 'completed',
+    period: { en: '144 hours', ar: '144 ساعة' },
+    note: {
+      en: 'Software architecture, code organization, and maintainability.',
+      ar: 'معمارية البرمجيات، وتنظيم الكود، وتصميم تطبيقات قابلة للصيانة.',
     },
+    topics: [],
+  },
+  {
+    id: 'netloopers',
+    name: { en: 'Modern Software Engineering with AI', ar: 'هندسة البرمجيات الحديثة باستخدام الذكاء الاصطناعي' },
+    provider: { en: 'Netloopers and PDES', ar: 'Netloopers ومنظومة التمكين الرقمي الفلسطيني' },
     status: 'ongoing',
-    topics: [
-      { en: 'Advanced OOP / Java', ar: 'البرمجة كائنية التوجه المتقدمة / Java' },
-      { en: 'SOLID principles', ar: 'مبادئ SOLID' },
-      { en: 'Design Patterns', ar: 'أنماط التصميم' },
-      { en: 'Data Structures & Algorithms', ar: 'هياكل البيانات والخوارزميات' },
-    ],
+    period: { en: 'Joined in 2026', ar: 'التحقت به في 2026' },
+    note: {
+      en: 'AI-assisted requirements, architecture, code review, and testing.',
+      ar: 'استخدام أدوات الذكاء الاصطناعي في صياغة المتطلبات وتصميم البرمجيات ومراجعة الكود واختباره.',
+    },
+    topics: [],
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7522585813327691777/',
+  },
+  {
+    id: 'gsg-skillstack',
+    name: { en: 'Problem Solving and Algorithmic Thinking', ar: 'حل المشكلات والتفكير الخوارزمي' },
+    provider: { en: 'Gaza Sky Geeks · SkillStack', ar: 'Gaza Sky Geeks · SkillStack' },
+    status: 'completed',
+    period: { en: '60 hours, 2025', ar: '60 ساعة، 2025' },
+    topics: [],
   },
   {
     id: 'go-digital-palestine',
-    name: {
-      en: 'Go Digital Palestine',
-      ar: 'Go Digital Palestine',
-    },
-    provider: {
-      en: 'International Trade Centre (ITC) & BTI',
-      ar: 'مركز التجارة الدولية (ITC) و BTI',
-    },
+    name: { en: 'Go Digital Palestine', ar: 'Go Digital Palestine' },
+    provider: { en: 'International Trade Centre and BTI', ar: 'مركز التجارة الدولية وحاضنة الأعمال والتكنولوجيا' },
     status: 'completed',
-    period: {
-      en: 'Coaching phase',
-      ar: 'مرحلة التدريب',
-    },
-    topics: [
-      { en: 'Freelancing', ar: 'العمل الحر' },
-      { en: 'Digital presence', ar: 'الحضور الرقمي' },
-    ],
-  },
-  {
-    id: 'masar',
-    name: {
-      en: 'Masar Initiative',
-      ar: 'مبادرة مسار',
-    },
-    provider: {
-      en: 'Masar Initiative',
-      ar: 'مبادرة مسار',
-    },
-    status: 'unknown',
+    period: { en: 'Coaching phase', ar: 'مرحلة الإرشاد' },
     topics: [],
   },
   {
     id: 'freelance-marathon',
-    name: {
-      en: 'Freelance Marathon',
-      ar: 'ماراثون العمل الحر',
-    },
-    provider: {
-      en: 'ITC / Leaders International & GIZ',
-      ar: 'ITC / Leaders International و GIZ',
-    },
-    status: 'unknown',
+    name: { en: 'Freelance Marathon', ar: 'ماراثون العمل الحر' },
+    provider: { en: 'Education For Employment – Palestine and partners', ar: 'مؤسسة التعليم لأجل التوظيف – فلسطين وشركاؤها' },
+    status: 'completed',
+    period: { en: '24 hours', ar: '24 ساعة' },
     topics: [],
   },
   {
     id: 'digiwork',
-    name: {
-      en: 'DigiWork',
-      ar: 'DigiWork',
-    },
-    provider: {
-      en: 'Leaders International & GIZ',
-      ar: 'Leaders International و GIZ',
-    },
-    status: 'unknown',
+    name: { en: 'DigiWork Freelance Skills Training', ar: 'تدريب مهارات العمل الحر – DigiWork' },
+    provider: { en: 'TAQAT, Leaders International and GIZ', ar: 'طاقات وLeaders International وGIZ' },
+    status: 'completed',
+    period: { en: '30 hours', ar: '30 ساعة' },
     topics: [],
   },
 ]

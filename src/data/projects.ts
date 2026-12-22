@@ -9,34 +9,34 @@ export const projects: Project[] = [
     },
     category: 'full-stack',
     summary: {
-      en: 'Interview verification and evidence-based upskilling platform, built with React, NestJS, Prisma, and Gemini.',
-      ar: 'منصة للتحقق من المقابلات وبناء مسارات تطوير قائمة على الأدلة، مبنية بـ React وNestJS وPrisma وGemini.',
+      en: 'A hiring tool that reviews interview transcripts against résumés and connects assessments to evidence.',
+      ar: 'أداة لتقييم المقابلات التقنية تربط التقييم بأدلة من المقابلة وتقارنها بالسيرة الذاتية.',
     },
     details: {
-      en: 'EchoGrow analyzes interview transcripts, evaluates candidates across four dimensions with verbatim evidence, detects contradictions between spoken claims and résumé data, and generates personalized upskilling roadmaps. My front-end contribution includes the upload page and the brand UI and design tokens.',
-      ar: 'يحلّل EchoGrow نصوص المقابلات، ويقيّم المرشحين عبر أربعة أبعاد باستخدام أدلة نصية، ويكشف التناقضات بين ما يُقال وبين بيانات السيرة الذاتية، ثم يولّد مسارات تطوير مخصّصة. تشمل مساهمتي في الواجهة الأمامية صفحة رفع الملفات وهوية الواجهة ورموز التصميم.',
+      en: 'EchoGrow analyzes interview transcripts, evaluates candidates across four dimensions with verbatim evidence, detects contradictions between spoken claims and résumé data, and generates personalized upskilling roadmaps. I contributed to the upload flow, visual consistency across the interface, and system documentation. We built and presented EchoGrow as our final Gaza Sky Geeks MRDT project for a challenge associated with Simera.',
+      ar: 'يحلّل EchoGrow نصوص المقابلات، ويقيّم المرشحين عبر أربعة أبعاد باستخدام أدلة نصية، ويكشف التناقضات بين ما يُقال وبين بيانات السيرة الذاتية، ثم يولّد مسارات تطوير مخصّصة. ساهمت في تطوير صفحة رفع الملفات، وتوحيد عناصر الواجهة، وتوثيق النظام. قدّمنا EchoGrow مشروعا ختاميا لبرنامج Gaza Sky Geeks، ضمن تحدٍّ مرتبط بشركة Simera.',
     },
     ownership: {
       kind: 'team',
       role: {
-        en: 'Front-End Contributor',
-        ar: 'مساهم في الواجهات الأمامية',
+        en: 'Full-Stack Contributor',
+        ar: 'مساهم في تطوير التطبيق المتكامل',
       },
       note: {
-        en: 'Ongoing team project.',
-        ar: 'مشروع جماعي قيد العمل.',
+        en: 'Completed MRDT team project.',
+        ar: 'مشروع جماعي ختامي لبرنامج MRDT.',
       },
     },
     stack: ['React', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'Gemini'],
     featured: true,
-    images: [],
+    images: [{ src: '/echogrow.jpg', alt: { en: 'EchoGrow project overview', ar: 'معاينة مشروع EchoGrow' } }],
     links: [
       {
         type: 'repository',
         url: 'https://github.com/EchoGrow/echogrow-core',
       },
     ],
-    date: { status: 'unavailable' },
+    date: { status: 'unavailable', display: { en: '2026', ar: '2026' } },
   },
   {
     slug: 'roomora',
@@ -88,12 +88,12 @@ export const projects: Project[] = [
     },
     category: 'frontend',
     summary: {
-      en: 'Volunteering platform for the Islamic University of Gaza. Led the front-end team and shipped a live product.',
-      ar: 'منصة لإدارة التطوع في الجامعة الإسلامية بغزة. قدت فريق الواجهات الأمامية وأطلقت المنتج بشكل مباشر.',
+      en: 'A student volunteering platform with interfaces for students, supervisors, and administrators.',
+      ar: 'منصة للتطوع في الجامعة الإسلامية بغزة، تضم واجهات للطلبة والمشرفين والإدارة.',
     },
     details: {
-      en: 'VolunGate is the Islamic University of Gaza volunteering platform. I led the front-end team of four engineers, working on the interface, component structure, and the experience students use to discover and join volunteering opportunities.',
-      ar: 'VolunGate هي منصة التطوع في الجامعة الإسلامية بغزة. قدت فريق الواجهات الأمامية المكوّن من أربعة مهندسين، وعملت على الواجهة وبنية المكوّنات والتجربة التي يستخدمها الطلاب لاكتشاف فرص التطوع والانضمام إليها.',
+      en: 'VolunGate is the Islamic University of Gaza volunteering platform. I shared technical leadership for the first release and helped build the React interface and component structure, including the student experience for finding and joining volunteering opportunities.',
+      ar: 'VolunGate هي منصة التطوع في الجامعة الإسلامية بغزة. شاركت في القيادة التقنية للمرحلة الأولى، وساهمت في بناء الواجهة ومكوّناتها وتجربة الطلبة في الوصول إلى فرص التطوع.',
     },
     ownership: {
       kind: 'team',
@@ -105,7 +105,7 @@ export const projects: Project[] = [
     },
     stack: ['React', 'Vite', 'TypeScript', 'Wouter'],
     featured: true,
-    images: [],
+    images: [{ src: '/volungate.jpg', alt: { en: 'VolunGate sign-in screen', ar: 'واجهة تسجيل الدخول في منصة التطوع' } }],
     links: [
       {
         type: 'live-demo',
@@ -477,5 +477,36 @@ export const projects: Project[] = [
       en: 'Built for OS Lab — Assignment #2 (Docker & GitHub).',
       ar: 'بُني ضمن مختبر نظم التشغيل — الواجب الثاني (Docker و GitHub).',
     },
+  },
+  {
+    slug: 'wekicode',
+    title: { en: 'WekiCode', ar: 'WekiCode' },
+    category: 'frontend',
+    summary: {
+      en: 'A graduation project for Palestinian developers, bringing learning, Q&A, professional profiles, and freelance opportunities into one platform.',
+      ar: 'مشروع تخرّج للمبرمج الفلسطيني يجمع التعلّم والأسئلة والأجوبة والهوية المهنية وفرص العمل الحر ضمن منصة واحدة.',
+    },
+    details: {
+      en: 'I am responsible for front-end development. Our team is working across product planning, UI/UX, frontend, and backend development.',
+      ar: 'أتولى تطوير الواجهات الأمامية ضمن فريق يعمل على تخطيط المنتج وتصميم تجربة المستخدم وتطوير الواجهات والخدمات الخلفية.',
+    },
+    ownership: { kind: 'team', role: { en: 'Front-End Developer', ar: 'مطوّر الواجهات الأمامية' } },
+    images: [],
+    links: [{ type: 'article', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7522213990140227584/' }],
+    date: { status: 'unavailable' },
+    featured: true,
+  },
+  {
+    slug: 'mihak',
+    title: { en: 'Mihak', ar: 'محكّ' },
+    category: 'full-stack',
+    summary: {
+      en: 'An experimental benchmark for comparing language models across response quality, cost, and latency.',
+      ar: 'مشروع تجريبي لمقارنة نماذج اللغة من حيث جودة الإجابات والتكلفة وزمن الاستجابة على حالات موحّدة.',
+    },
+    ownership: { kind: 'individual' },
+    images: [],
+    links: [{ type: 'repository', url: 'https://github.com/RaedAlhallaq/mihak-' }],
+    date: { status: 'unavailable' },
   },
 ]
