@@ -31,9 +31,11 @@ export function HomePage() {
     <>
       <Hero />
       <ProjectsPreview />
-      <About />
-      <Skills />
-      <Journey />
+      <div className="profile-section">
+        <About />
+        <Skills />
+        <Journey />
+      </div>
       <Contact />
     </>
   )
