@@ -62,6 +62,10 @@ export interface Project {
   date: ProjectDate
   /** Verified technology stack. */
   stack?: string[]
+  progress?: {
+    label: LocalizedString
+    next: LocalizedString
+  }
   /** Featured work appears in the main selected-work section. */
   featured?: boolean
   /**

@@ -6,11 +6,11 @@ import { useEffect, useState } from 'react'
  * crossing that band becomes active. Returns null until a section is reached,
  * letting the caller default to the top-most item. No scroll listeners.
  */
-export function useActiveSection(sectionIds: string[]): string | null {
+export function useActiveSection(sectionIds: string[], enabled: boolean): string | null {
   const [active, setActive] = useState<string | null>(null)
 
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return
+    if (!enabled || typeof IntersectionObserver === 'undefined') return
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -28,7 +28,7 @@ export function useActiveSection(sectionIds: string[]): string | null {
       if (el) observer.observe(el)
     }
     return () => observer.disconnect()
-  }, [sectionIds])
+  }, [sectionIds, enabled])
 
-  return active
+  return enabled ? active : null
 }

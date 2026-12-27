@@ -1,24 +1,22 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, MapPin } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '@/providers/language'
-import { profile } from '@/data'
+import { contact, profile } from '@/data'
 
 const copy = {
   en: {
     role: 'Front-End Developer',
-    intro: 'I build responsive web interfaces with React and TypeScript, with a focus on accessibility and reusable components.',
+    intro: 'I build accessible web interfaces with React and TypeScript, from reusable components to full product experiences.',
     location: 'Gaza, Palestine',
-    work: 'View projects',
-    contact: 'Get in touch',
-    portrait: 'Raed Alhallaq',
+    work: 'Explore my work',
+    contact: 'Email me',
   },
   ar: {
     role: 'مطوّر واجهات أمامية',
-    intro: 'أطوّر واجهات ويب متجاوبة باستخدام React وTypeScript، وأهتم بإمكانية الوصول وبناء مكوّنات قابلة لإعادة الاستخدام.',
+    intro: 'أطوّر واجهات ويب سهلة الاستخدام باستخدام React وTypeScript، من المكوّنات القابلة لإعادة الاستخدام إلى واجهات المنتجات المتكاملة.',
     location: 'غزة، فلسطين',
-    work: 'شاهد المشاريع',
-    contact: 'تواصل معي',
-    portrait: 'رائد الحلاق',
+    work: 'تصفّح أعمالي',
+    contact: 'راسلني',
   },
 }
 
@@ -29,26 +27,30 @@ export function Hero() {
   return (
     <section id="home" className="container-page hero-layout" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <p className="hero-location"><MapPin size={16} aria-hidden="true" />{text.location}</p>
+        <p className="eyebrow">{text.role}</p>
         <h1 id="hero-title">{profile.name[language]}</h1>
-        <p className="hero-role">{text.role}</p>
         <p className="hero-intro">{text.intro}</p>
-        <div className="flex flex-wrap gap-3">
+        <div className="hero-actions">
           <Link to="/#projects" className="btn btn-primary">
-            {text.work}<ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+            {text.work}<ArrowDown size={16} aria-hidden="true" />
           </Link>
-          <Link to="/#contact" className="btn btn-outline">{text.contact}</Link>
+          <a href={'mailto:' + contact.email} className="text-link">
+            {text.contact}<ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+          </a>
         </div>
       </div>
       {profile.avatarSrc && (
-        <img
-          className="hero-portrait"
-          src={profile.avatarSrc}
-          alt={text.portrait}
-          width={460}
-          height={460}
-          fetchPriority="high"
-        />
+        <figure className="portrait-frame">
+          <img
+            className="hero-portrait"
+            src={profile.avatarSrc}
+            alt={profile.name[language]}
+            width={460}
+            height={460}
+            fetchPriority="high"
+          />
+          <figcaption>{text.location}</figcaption>
+        </figure>
       )}
     </section>
   )

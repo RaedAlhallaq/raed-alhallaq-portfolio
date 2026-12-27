@@ -10,10 +10,7 @@ export function ProjectsPreview() {
       <div className="container-page">
         <SectionIntro
           id="projects-heading"
-          title={language === 'en' ? 'Selected projects' : 'مشاريع مختارة'}
-          description={language === 'en'
-            ? 'Product work, reusable components, and academic projects.'
-            : 'تطبيقات عملت عليها، ومكوّنات قابلة لإعادة الاستخدام، ومشاريع جامعية.'}
+          title={language === 'en' ? 'Selected work' : 'أعمال مختارة'}
         />
         <ProjectsGrid />
       </div>

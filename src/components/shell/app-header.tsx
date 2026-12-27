@@ -17,8 +17,10 @@ export function AppHeader() {
   const { theme, toggleTheme } = useTheme()
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
-  const activeSection = useActiveSection(siteSectionIds)
   const { pathname } = useLocation()
+  const activeSection = useActiveSection(siteSectionIds, pathname === '/')
+  const profileActive = activeSection === 'skills' || activeSection === 'journey'
+  const currentSection = profileActive ? 'about' : activeSection
   const text = copy[language]
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export function AppHeader() {
     <ul>
       {navItems.map((item) => (
         <li key={item.id}>
-          <Link to={item.href} onClick={() => setOpen(false)} aria-current={pathname === '/' && activeSection === item.id ? 'location' : undefined}>
+          <Link to={item.href} onClick={() => setOpen(false)} aria-current={pathname === '/' && currentSection === item.id ? 'location' : undefined}>
             {item.label[language]}
           </Link>
         </li>
@@ -47,7 +49,10 @@ export function AppHeader() {
   return (
     <header className="site-header">
       <div className="container-page nav-layout">
-        <Link className="nav-name" to="/#home" onClick={() => setOpen(false)}>{profile.name[language]}</Link>
+        <Link className="nav-name" to="/#home" onClick={() => setOpen(false)}>
+          <span aria-hidden="true" className="nav-mark">RA</span>
+          {profile.name[language]}
+        </Link>
         <nav aria-label={text.nav} className="desktop-nav">{renderNav()}</nav>
         <div className="nav-controls">
           <button type="button" className="icon-button" onClick={toggleLanguage} aria-label={text.language}>
