@@ -1,65 +1,53 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Plus } from 'lucide-react'
 import { useLanguage } from '@/providers/language'
 import { projects } from '@/data'
-import type { ProjectCategory } from '@/types'
-import { CategoryFilter } from './category-filter'
+import type { Project } from '@/types'
 import { ProjectCard } from './project-card'
-import { CATEGORY_LABELS, EMPTY_CATEGORY_TEXT } from './project-labels'
+import { CATEGORY_LABELS } from './project-labels'
 
-const categories: ProjectCategory[] = ['frontend', 'full-stack', 'backend']
-const selectedSlugs = ['echogrow', 'volungate-iug', 'reusable-data-table', 'wekicode']
-const selectedProjects = selectedSlugs.flatMap((slug) => projects.find((project) => project.slug === slug) ?? [])
+const selectedSlugs = ['volungate-iug', 'echogrow', 'reusable-data-table', 'reusable-stepper']
+const selected = selectedSlugs.flatMap((slug) => projects.find((project) => project.slug === slug) ?? [])
+const inProgress = projects.filter((project) => project.progress)
+const archive = projects.filter((project) => !project.progress && !selectedSlugs.includes(project.slug))
+
+function ProjectRows({ entries }: { entries: Project[] }) {
+  const { language } = useLanguage()
+
+  return (
+    <ul className="project-list">
+      {entries.map((project) => (
+        <li key={project.slug}>
+          <Link to={'/projects/' + project.slug}>
+            <h4>{project.title[language]}</h4>
+            <p>{project.progress?.label[language] ?? (project.category ? CATEGORY_LABELS[project.category][language] : project.summary[language])}</p>
+            <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export function ProjectsGrid() {
   const { language } = useLanguage()
-  const [category, setCategory] = useState<ProjectCategory | null>(null)
-  const [expanded, setExpanded] = useState(false)
-  const visible = category ? projects.filter((project) => project.category === category) : selectedProjects
-  const other = projects.filter((project) => !selectedSlugs.includes(project.slug))
-  const libraryId = 'other-projects'
+  const english = language === 'en'
 
   return (
     <>
-      <CategoryFilter categories={categories} active={category} onSelect={setCategory} />
-      {visible.length ? (
-        <ul className="project-grid" aria-label={language === 'en' ? 'Projects' : 'المشاريع'}>
-          {visible.map((project) => <li key={project.slug}><ProjectCard project={project} /></li>)}
-        </ul>
-      ) : (
-        <p className="mt-6 text-muted-foreground" role="status">{EMPTY_CATEGORY_TEXT[language]}</p>
-      )}
-      {!category && other.length > 0 && (
-        <div className="mt-8">
-          <button
-            className="btn btn-outline"
-            type="button"
-            aria-expanded={expanded}
-            aria-controls={libraryId}
-            onClick={() => setExpanded((value) => !value)}
-          >
-            {expanded
-              ? (language === 'en' ? 'Hide other projects' : 'أخفِ المشاريع الأخرى')
-              : (language === 'en' ? 'Browse all projects' : 'تصفّح جميع المشاريع')}
-            <ArrowDown className={expanded ? 'size-4 rotate-180' : 'size-4'} aria-hidden="true" />
-          </button>
-          <ul id={libraryId} hidden={!expanded} className="project-list">
-            {other.map((project) => (
-              <li key={project.slug}>
-                <Link to={'/projects/' + project.slug}>
-                  <div>
-                    <h3>{project.title[language]}</h3>
-                    <p>{project.summary[language]}</p>
-                  </div>
-                  {project.category && <span>{CATEGORY_LABELS[project.category][language]}</span>}
-                  <ArrowUpRight className="size-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <ul className="project-grid" aria-label={english ? 'Selected projects' : 'المشاريع المختارة'}>
+        {selected.map((project) => <li key={project.slug}><ProjectCard project={project} /></li>)}
+      </ul>
+      <div className="work-index">
+        <section aria-labelledby="in-progress-heading">
+          <h3 id="in-progress-heading">{english ? 'In progress' : 'قيد التطوير'}</h3>
+          <ProjectRows entries={inProgress} />
+        </section>
+        <details className="work-archive">
+          <summary>{english ? 'Project archive' : 'أرشيف المشاريع'}<Plus size={18} aria-hidden="true" /></summary>
+          <ProjectRows entries={archive} />
+        </details>
+      </div>
     </>
   )
 }
