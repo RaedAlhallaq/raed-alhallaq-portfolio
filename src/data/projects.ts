@@ -29,17 +29,22 @@ export const projects: Project[] = [
     },
     stack: ['React', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'Gemini'],
     featured: true,
-    images: [{ src: '/echogrow.jpg', alt: { en: 'EchoGrow project overview', ar: 'معاينة مشروع EchoGrow' } }],
+    images: [{ src: '/echogrow-upload.png', alt: { en: 'EchoGrow interview and résumé upload screen', ar: 'واجهة رفع نص المقابلة والسيرة الذاتية في EchoGrow' } }],
     links: [
       {
         type: 'repository',
         url: 'https://github.com/EchoGrow/echogrow-core',
       },
+      { type: 'live-demo', url: 'https://echogrow-ai.vercel.app/' },
     ],
     date: { status: 'unavailable', display: { en: '2026', ar: '2026' } },
   },
   {
     slug: 'roomora',
+    progress: {
+      label: { en: 'In development', ar: 'قيد التطوير' },
+      next: { en: 'Connect the hotel management screen to the existing development API and verify onboarding and permissions end to end.', ar: 'ربط شاشة إدارة الفنادق بواجهة التطوير البرمجية، ثم اختبار التسجيل والصلاحيات على المسار كاملاً.' },
+    },
     title: {
       en: 'Roomora',
       ar: 'Roomora',
@@ -163,7 +168,7 @@ export const projects: Project[] = [
     ownership: { kind: 'individual' },
     stack: ['React', 'TypeScript', 'TanStack Table', 'Tailwind CSS'],
     featured: true,
-    images: [],
+    images: [{ src: '/reusable-data-table.jpg', alt: { en: 'Arabic demo of the reusable data table with filters and pagination', ar: 'عرض جدول البيانات القابل لإعادة الاستخدام مع التصفية وتقسيم الصفحات' } }],
     links: [
       {
         type: 'repository',
@@ -174,18 +179,22 @@ export const projects: Project[] = [
   },
   {
     slug: 'ai-learning-platform',
+    progress: {
+      label: { en: 'Integration to verify', ar: 'التكامل قيد التحقق' },
+      next: { en: 'Reconcile the setup instructions with the checked-in code and verify upload, retrieval, and cited answers in one clean run.', ar: 'تحديث تعليمات التشغيل لتطابق الكود، ثم اختبار رفع الملفات واسترجاع المحتوى والإجابات الموثّقة ضمن تشغيل متكامل.' },
+    },
     title: {
       en: 'AI Learning Platform',
       ar: 'منصة التعلم بالذكاء الاصطناعي',
     },
     category: 'full-stack',
     summary: {
-      en: 'Team-built AI learning SaaS with a React front end, a Laravel API, and an AI/RAG engine.',
-      ar: 'منصة تعلم بالذكاء الاصطناعي بُنيت كفريق، بواجهة React وواجهة برمجية Laravel ومحرك AI/RAG.',
+      en: 'A team-built study platform with document uploads, AI-assisted study tools, and retrieval-augmented generation.',
+      ar: 'منصة تعليمية جماعية لرفع الملفات والدراسة بأدوات الذكاء الاصطناعي وتوليد الإجابات بالاسترجاع.',
     },
     details: {
-      en: 'A learning platform that turns academic content into a personalized study experience using generative AI and retrieval-augmented generation. The application combines a React 18 + Vite SPA with a Laravel 11 REST API and Sanctum authentication.',
-      ar: 'منصة تعليمية تحوّل المحتوى الأكاديمي إلى تجربة تعلّم مخصّصة باستخدام الذكاء الاصطناعي التوليدي وRAG. يجمع التطبيق واجهة React 18 وVite مع واجهة Laravel 11 البرمجية ومصادقة Sanctum.',
+      en: 'The Docker Compose configuration uses a React and Vite front end, a NestJS API, and a FastAPI service with Qdrant for document retrieval. The repository also contains a Laravel API.',
+      ar: 'يستخدم إعداد Docker Compose واجهة React وVite وواجهة برمجية بـ NestJS وخدمة FastAPI مع Qdrant لاسترجاع المستندات. يضم المستودع أيضاً واجهة برمجية بـ Laravel.',
     },
     ownership: {
       kind: 'team',
@@ -194,7 +203,7 @@ export const projects: Project[] = [
         ar: 'مشروع جماعي — الدور الفردي غير موثّق.',
       },
     },
-    stack: ['React', 'Laravel', 'AI/RAG'],
+    stack: ['React', 'Vite', 'NestJS', 'FastAPI', 'Qdrant'],
     featured: true,
     images: [],
     links: [
@@ -223,7 +232,7 @@ export const projects: Project[] = [
     ownership: { kind: 'individual' },
     stack: ['React', 'TypeScript', 'Tailwind CSS'],
     featured: true,
-    images: [],
+    images: [{ src: '/reusable-stepper.jpg', alt: { en: 'Demo of the linear stepper on its second step', ar: 'عرض مكوّن الخطوات في المرحلة الثانية من المسار' } }],
     links: [
       {
         type: 'repository',
@@ -480,6 +489,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'wekicode',
+    progress: {
+      label: { en: 'Graduation project', ar: 'مشروع تخرّج' },
+      next: { en: 'Validate a complete learner flow, from signing in to opening and completing the first lesson.', ar: 'اختبار مسار المتعلّم كاملاً، بدءاً من تسجيل الدخول ووصولاً إلى فتح الدرس الأول وإكماله.' },
+    },
     title: { en: 'WekiCode', ar: 'WekiCode' },
     category: 'frontend',
     summary: {
@@ -498,6 +511,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'mihak',
+    progress: {
+      label: { en: 'Prototype', ar: 'نموذج أولي' },
+      next: { en: 'Connect real model providers and validate the same cases against the same rubric, with measured cost and latency.', ar: 'ربط مزوّدي نماذج فعليين واختبار الحالات نفسها بمعايير تقييم موحّدة، مع قياس التكلفة وزمن الاستجابة.' },
+    },
     title: { en: 'Mihak', ar: 'محكّ' },
     category: 'full-stack',
     summary: {
@@ -506,6 +523,10 @@ export const projects: Project[] = [
     },
     ownership: { kind: 'individual' },
     images: [],
+    details: {
+      en: 'The prototype includes a comparison interface, an evaluation endpoint, and tests for the runner and scoring logic. The default scoring uses local heuristics.',
+      ar: 'يتضمّن النموذج الأولي واجهة للمقارنة ومساراً برمجياً للتقييم واختبارات للتشغيل ومنطق حساب الدرجات. يعتمد التقييم الافتراضي على قواعد محلية.',
+    },
     links: [{ type: 'repository', url: 'https://github.com/RaedAlhallaq/mihak-' }],
     date: { status: 'unavailable' },
   },
